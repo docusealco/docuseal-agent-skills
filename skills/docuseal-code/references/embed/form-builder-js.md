@@ -66,8 +66,8 @@ This component allows you to embed the template builder anywhere on your website
 
 | Property | Type | Required | Description |
 |---|---|---|---|
-| `user_email` | `string` | yes | Email of the owner of the API signing key - admin user email. |
-| `integration_email` | `string` | no | Email of the user to create a template for. Example: `signer@example.com` |
+| `user_email` | `string` | yes | Email of the DocuSeal account admin user who owns the API key used to sign the token. |
+| `integration_email` | `string` | no | Email of the user in your application for whom the form builder is embedded (for example, your SaaS user email). It can be any email address and does not need to belong to an existing DocuSeal user. Example: `customer@company.com` |
 | `template_id` | `number` | no | ID of the template to open in the form builder. Optional when `document_urls` are specified. |
 | `external_id` | `string` | no | Your application-specific unique string key to identify this template within your app. |
 | `folder_name` | `string` | no | The folder name in which the template should be created. |

@@ -2,7 +2,7 @@
 
 During the form filling and signing process, 4 types of events may occur and are dispatched at different stages:
 
-- **'form.viewed'** event is triggered when the submitter first opens the form.
+- **'form.viewed'** event is triggered each time the submitter opens the form.
 - **'form.started'** event is triggered when the submitter initiates filling out the form.
 - **'form.completed'** event is triggered upon successful form completion and signing by one of the parties.
 - **'form.declined'** event is triggered when a signer declines the submission.
