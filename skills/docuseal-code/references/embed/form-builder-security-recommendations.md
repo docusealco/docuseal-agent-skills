@@ -47,3 +47,16 @@ Add an `exp` claim (a Unix timestamp) to the JWT payload so an issued token cann
 ## Issue a fresh token per builder session
 
 JWTs are bearer credentials. Sign a new token on the backend each time you render the builder, rather than caching one long-lived token on the client.
+
+## Reference implementations
+
+These open-source multi-tenant SaaS apps implement the recommendations above and can be used as working examples:
+
+- Ruby on Rails: https://github.com/docusealco/docuseal-rails-demo
+- Python Django: https://github.com/docusealco/docuseal-django-demo
+- PHP Laravel: https://github.com/docusealco/docuseal-laravel-demo
+- Next.js: https://github.com/docusealco/docuseal-nextjs-demo
+- Node.js: https://github.com/docusealco/docuseal-nodejs-demo
+- Go: https://github.com/docusealco/docuseal-go-demo
+- Java: https://github.com/docusealco/docuseal-java-demo
+- .NET: https://github.com/docusealco/docuseal-dotnet-demo

@@ -66,3 +66,16 @@ Two ways to get that authoritative status:
 - Or use webhooks. Drive state changes from `form.completed` and `form.declined` webhook events, and verify the HMAC signature on every webhook. See [use-webhooks.md](../api/use-webhooks.md).
 
 Either way, treat client events as UI hints only.
+
+## Reference implementations
+
+These open-source multi-tenant SaaS apps implement the recommendations above and can be used as working examples:
+
+- Ruby on Rails: https://github.com/docusealco/docuseal-rails-demo
+- Python Django: https://github.com/docusealco/docuseal-django-demo
+- PHP Laravel: https://github.com/docusealco/docuseal-laravel-demo
+- Next.js: https://github.com/docusealco/docuseal-nextjs-demo
+- Node.js: https://github.com/docusealco/docuseal-nodejs-demo
+- Go: https://github.com/docusealco/docuseal-go-demo
+- Java: https://github.com/docusealco/docuseal-java-demo
+- .NET: https://github.com/docusealco/docuseal-dotnet-demo

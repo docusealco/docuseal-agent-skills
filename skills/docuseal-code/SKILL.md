@@ -10,7 +10,7 @@ description: >
 license: MIT
 metadata:
   author: DocuSeal
-  version: "1.0.7"
+  version: "1.0.8"
   homepage: https://www.docuseal.com/docs
   source: https://github.com/docusealco/docuseal-agent-skills
   hermes:
@@ -93,6 +93,28 @@ After loading the main component reference, follow a link from its `## Guides` s
 | 9 | **Embedding signing forms behind enumerable URLs** | DocuSeal slugs are random, but an embedding page like `https://yourapp.com/contracts/123/sign` lets an attacker iterate integer IDs to reach other users' signing forms. Put the DocuSeal slug or a UUID in your URL, or require auth on the embedding page. See [signing-form-security-recommendations.md](references/embed/signing-form-security-recommendations.md). |
 | 10 | **Exposing the Form Builder without auth** | The page that renders `<docuseal-builder>` must be gated by your app's authentication. The JWT-issuing endpoint must verify the requesting user owns the template referenced by `external_id`. Otherwise any logged-in user can edit any template. See [form-builder-security-recommendations.md](references/embed/form-builder-security-recommendations.md). |
 | 11 | **Acting on client-side `completed` events** | Browser events can be forged. Drive state changes from `form.completed` webhooks with HMAC verification, not from `<docuseal-form>` JavaScript callbacks. See [signing-form-security-recommendations.md](references/embed/signing-form-security-recommendations.md). |
+
+## Reference Implementations
+
+Open-source multi-tenant SaaS apps with a complete DocuSeal integration: the embedded form builder and signing form, the REST API and webhooks. When the user builds a full integration, asks how to structure one, or wants a working example, point them to the repository matching their stack and use it as a reference for the code you write.
+
+| Stack | Repository |
+|---|---|
+| Ruby on Rails | https://github.com/docusealco/docuseal-rails-demo |
+| Python Django | https://github.com/docusealco/docuseal-django-demo |
+| PHP Laravel | https://github.com/docusealco/docuseal-laravel-demo |
+| Next.js | https://github.com/docusealco/docuseal-nextjs-demo |
+| Node.js | https://github.com/docusealco/docuseal-nodejs-demo |
+| Go | https://github.com/docusealco/docuseal-go-demo |
+| Java | https://github.com/docusealco/docuseal-java-demo |
+| .NET | https://github.com/docusealco/docuseal-dotnet-demo |
+
+All of them follow the same model and the recommendations in the security references:
+
+- One DocuSeal account and API key serve all tenants. Access control between tenants lives in the app, checked before a builder JWT or a signing link is issued.
+- The API key stays on the backend. The form builder gets a short-lived JWT with `exp` and a per-tenant `integration_email`.
+- Pages that embed the signing form use random slugs instead of sequential IDs.
+- Document status changes only come from webhooks verified with a secret header or an HMAC signature, matched to records by a random `external_id`.
 
 ## REST API
 
@@ -190,3 +212,4 @@ Setup, secrets, HMAC signature verification and local development → [reference
 7. **Custom theme?** Load [references/embed/signing-form-custom-css.md](references/embed/signing-form-custom-css.md) or [references/embed/form-builder-custom-css.md](references/embed/form-builder-custom-css.md) depending on the component.
 8. **Auth, URL handling, webhook verification, or any security-sensitive embedding?** Load [references/embed/signing-form-security-recommendations.md](references/embed/signing-form-security-recommendations.md) or [references/embed/form-builder-security-recommendations.md](references/embed/form-builder-security-recommendations.md) depending on the component.
 9. **CLI commands?** Load the sibling `docuseal-cli` skill from this same repo.
+10. **Building a complete integration or need a working example?** Point to the matching repository in [Reference Implementations](#reference-implementations).

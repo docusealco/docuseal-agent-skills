@@ -114,7 +114,7 @@ var submission = client.getSubmission(1001);
   "source": "link",
   "submitters_order": "random",
   "slug": "VyL4szTwYoSvXq",
-  "audit_log_url": "https://docuseal.com/blobs/proxy/hash/example.pdf",
+  "audit_log_url": "https://docuseal.com/file/hash/example.pdf",
   "combined_document_url": null,
   "completed_at": "2023-12-14T15:49:21.701Z",
   "expire_at": null,
@@ -149,7 +149,7 @@ var submission = client.getSubmission(1001);
       "documents": [
         {
           "name": "example",
-          "url": "https://docuseal.com/blobs/proxy/hash/example.pdf"
+          "url": "https://docuseal.com/file/hash/example.pdf"
         }
       ],
       "role": "First Party"

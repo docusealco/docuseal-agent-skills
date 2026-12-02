@@ -53,8 +53,8 @@ During the form filling and signing process, 4 types of events may occur and are
     },
     "submission": {
       "id": 12,
-      "audit_log_url": "https://docuseal.com/blobs/proxy/eyJfcmFpbHMiOnsib/audit-log.pdf",
-      "combined_document_url": "https://docuseal.com/blobs/proxy/eyJfcmFpbHMiOnsib/document.pdf",
+      "audit_log_url": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/audit-log.pdf",
+      "combined_document_url": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/document.pdf",
       "status": "completed",
       "url": "https://docuseal.com/e/N5JsdkFGPeQF7J",
       "variables": {
@@ -81,7 +81,7 @@ During the form filling and signing process, 4 types of events may occur and are
       },
       {
         "field": "Signature",
-        "value": "https://docuseal.com/blobs/proxy/eyJfcmFpbHMiOnsib/signature.png"
+        "value": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/signature.png"
       },
       {
         "field": "Signature",
@@ -91,12 +91,12 @@ During the form filling and signing process, 4 types of events may occur and are
     "metadata": {
       "customData": "custom value"
     },
-    "audit_log_url": "https://docuseal.com/blobs/proxy/eyJfcmFpbHMiOnsib/audit-log.pdf",
+    "audit_log_url": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/audit-log.pdf",
     "submission_url": "https://docuseal.com/e/N5JsdkFGPeQF7J",
     "documents": [
       {
         "name": "sample-document",
-        "url": "https://docuseal.com/blobs/proxy/eyJfcmFpbHMiOnsib/sample-document.pdf"
+        "url": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/sample-document.pdf"
       }
     ]
   }
