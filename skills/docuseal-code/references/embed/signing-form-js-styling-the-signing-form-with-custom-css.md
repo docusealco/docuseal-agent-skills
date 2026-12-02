@@ -567,5 +567,7 @@ The Expired Form is displayed when the document's expiration date has passed, an
 
 - [Embed API Reference](signing-form-js.md)
 - [REST API Reference](https://www.docuseal.com/docs/api#create-a-submission)
-- [PHP Example Project](https://github.com/docusealco/docuseal-php-examples)
+- [Ruby on Rails Example Project](https://github.com/docusealco/docuseal-rails-demo)
+- [Python Django Example Project](https://github.com/docusealco/docuseal-django-demo)
+- [PHP Laravel Example Project](https://github.com/docusealco/docuseal-laravel-demo)
 - [Embedded Demo App](https://embed.docuseal.tech/)

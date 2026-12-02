@@ -72,6 +72,10 @@ Minimum allowed number value or date depending on field type.
 
 Maximum allowed number value or date depending on field type.
 
+#### invite-via-field-role
+
+Role name of another signing party to be invited via the email address or phone number entered into this field by the signer.
+
 #### font
 
 Font name to be used in the field. Can accept `Times`, `Helvetica` or `Courier` PDF default fonts.

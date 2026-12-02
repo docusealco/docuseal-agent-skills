@@ -68,6 +68,14 @@ The data format for date and signature fields. Possible values depend on the fie
 - `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `upload` (default `drawn_or_typed`)
 - `number` field can accept `usd`, `eur`, `gbp` currency formats
 
+#### option
+
+Option value for `radio` and `multiple` field types. Tags with the same `name` are grouped into radio and multi-select groups with passed option values.
+
+#### validation
+
+Field validation pattern string based on [https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern) specification.
+
 #### min
 
 Minimum allowed number value or date depending on field type.
@@ -75,6 +83,14 @@ Minimum allowed number value or date depending on field type.
 #### max
 
 Maximum allowed number value or date depending on field type.
+
+#### reasons
+
+Comma separated list of signing reasons the signer can choose from in the `signature` field.
+
+#### invite_via_field_role
+
+Role name of another signing party to be invited via the email address or phone number entered into this field by the signer.
 
 #### font
 

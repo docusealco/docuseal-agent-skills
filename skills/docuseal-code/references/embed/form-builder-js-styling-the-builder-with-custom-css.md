@@ -672,6 +672,7 @@ The recipient configuration modal opens when the Send button is clicked. Its app
 ### Learn more
 
 - [Embed API Reference](form-builder-js.md)
-- [React Example Project](https://github.com/docusealco/docuseal-react-examples/tree/master/expess-app)
-- [PHP Example Project](https://github.com/docusealco/docuseal-php-examples)
+- [Ruby on Rails Example Project](https://github.com/docusealco/docuseal-rails-demo)
+- [Python Django Example Project](https://github.com/docusealco/docuseal-django-demo)
+- [PHP Laravel Example Project](https://github.com/docusealco/docuseal-laravel-demo)
 - [Embedded Demo App](https://embed.docuseal.tech/)

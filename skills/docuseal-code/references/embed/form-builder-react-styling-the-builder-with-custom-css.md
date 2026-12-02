@@ -681,5 +681,9 @@ export function App() {
 
 - [Embed API Reference](form-builder-react.md)
 - [React package on GitHub](https://github.com/docusealco/docuseal-react)
-- [PHP Example Project](https://github.com/docusealco/docuseal-react-examples/tree/master/expess-app)
+- [Next.js Example Project](https://github.com/docusealco/docuseal-nextjs-demo)
+- [Node.js Example Project](https://github.com/docusealco/docuseal-nodejs-demo)
+- [Go Example Project](https://github.com/docusealco/docuseal-go-demo)
+- [Java Example Project](https://github.com/docusealco/docuseal-java-demo)
+- [.NET Example Project](https://github.com/docusealco/docuseal-dotnet-demo)
 - [Embedded Demo App](https://embed.docuseal.tech/)

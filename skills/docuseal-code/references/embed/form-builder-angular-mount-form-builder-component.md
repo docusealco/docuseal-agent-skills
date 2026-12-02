@@ -15,6 +15,7 @@ Trigger the API call to your backend endpoint to retrieve a JSON Web Token (JWT)
 
 - [Embed API Reference](form-builder-angular.md)
 - [Angular package on GitHub](https://github.com/docusealco/docuseal-angular)
+- [Node.js Example Project](https://github.com/docusealco/docuseal-nodejs-demo)
 - [Embedded Demo App](https://embed.docuseal.tech/)
 
 #### Angular

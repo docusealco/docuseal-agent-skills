@@ -685,4 +685,5 @@ export class AppComponent {
 
 - [Embed API Reference](form-builder-angular.md)
 - [Angular package on GitHub](https://github.com/docusealco/docuseal-angular)
+- [Node.js Example Project](https://github.com/docusealco/docuseal-nodejs-demo)
 - [Embedded Demo App](https://embed.docuseal.tech/)

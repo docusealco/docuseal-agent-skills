@@ -574,5 +574,7 @@ export function App() {
 - [Embed API Reference](signing-form-react.md)
 - [REST API Reference](https://www.docuseal.com/docs/api#create-a-submission)
 - [React package on GitHub](https://github.com/docusealco/docuseal-react)
+- [Node.js Example Project](https://github.com/docusealco/docuseal-nodejs-demo)
+- [Next.js Example Project](https://github.com/docusealco/docuseal-nextjs-demo)
 - [React Example Project](https://github.com/docusealco/docuseal-react-examples)
 - [Embedded Demo App](https://embed.docuseal.tech/)

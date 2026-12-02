@@ -687,4 +687,5 @@ export default {
 
 - [Embed API Reference](form-builder-vue.md)
 - [Vue package on GitHub](https://github.com/docusealco/docuseal-vue)
+- [Node.js Example Project](https://github.com/docusealco/docuseal-nodejs-demo)
 - [Embedded Demo App](https://embed.docuseal.tech/)
