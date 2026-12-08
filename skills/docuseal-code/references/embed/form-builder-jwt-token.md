@@ -156,7 +156,7 @@ class Program
 {
   static void Main()
   {
-    var secretKey = Encoding.UTF8.GetBytes("DOCUSEAL_API_KEY"); // Obtain from DocuSeal Console
+    var secretKey = Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("DOCUSEAL_API_KEY")); // Obtain from DocuSeal Console
 
     var token = GenerateJwt(secretKey);
 
@@ -226,6 +226,9 @@ func main() {
   token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
   signedToken, err := token.SignedString([]byte(apiKey))
+  if err != nil {
+    log.Fatal(err)
+  }
 
   fmt.Printf("Generated JWT: %s", signedToken)
 }

@@ -343,6 +343,8 @@ var template = client.createTemplateFromPdf(CreateTemplateFromPdfParams.builder(
   "id": 5,
   "slug": "s3ff992CoPjvaX",
   "name": "Demo PDF",
+  "preferences": {},
+  "variables_schema": {},
   "schema": [
     {
       "name": "Demo PDF",
@@ -393,7 +395,9 @@ var template = client.createTemplateFromPdf(CreateTemplateFromPdfParams.builder(
     {
       "id": 7,
       "uuid": "48d2998f-266b-47e4-beb2-250ab7ccebdf",
-      "url": "https://docuseal.com/file/hash/Demo%20PDF.pdf"
+      "url": "https://docuseal.com/file/hash/Demo%20PDF.pdf",
+      "preview_image_url": "https://docuseal.com/file/hash/0.jpg",
+      "filename": "Demo PDF.pdf"
     }
   ]
 }

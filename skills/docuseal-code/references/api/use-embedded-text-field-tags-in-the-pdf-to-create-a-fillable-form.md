@@ -14,7 +14,7 @@ Name of the field in the template.
 
 #### type
 
-Field type can be one of the following types: `text`, `signature`, `initials`, `date`, `datenow`, `image`, `file`, `payment`, `stamp`, `select`, `checkbox`, `multiple`, `radio`, `phone`, `verification`, `kba`.
+Field type can be one of the following types: `text`, `number`, `signature`, `initials`, `date`, `datenow`, `image`, `file`, `payment`, `stamp`, `select`, `checkbox`, `multiple`, `radio`, `phone`, `verification`, `kba`.
 
 #### role
 
@@ -46,7 +46,7 @@ The field description displayed after the field name or title in the signing int
 
 #### options
 
-Comma separated list of options for `select` and `radio` field types.
+Comma separated list of options for `select`, `radio` and `multiple` field types.
 
 #### condition
 
@@ -62,10 +62,10 @@ Absolute height of the field in pixels. This attribute is optional; font size he
 
 #### format
 
-The data format for date and signature fields. Possible values depend on the field type:
+The data format for date, signature and number fields. Possible values depend on the field type:
 
-- `date` field can be, for example: `DD/MM/YYYY` (default `MM/DD/YYYY`)
-- `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `upload` (default `drawn_or_typed`)
+- `date` field can be, for example: `DD/MM/YYYY` (default `MM/DD/YYYY` for US English accounts, `DD/MM/YYYY` for others)
+- `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `drawn_or_upload`, `upload` (all options are available by default)
 - `number` field can accept `usd`, `eur`, `gbp` currency formats
 
 #### option
@@ -160,7 +160,7 @@ Attributes should be separated with semicolon `(;)` with attribute value specifi
 
 Use `POST https://api.docuseal.com/submissions/pdf` API to create a one-off submission request document from the given PDF with field text tags.
 
-API request body should contain JSON payload with `"file": '...'` encoded as base64 string value.
+API request body should contain JSON payload with a `documents` array, where each document has a `name` and a `"file": '...'` value as a base64 string or a downloadable file URL, and a `submitters` array.
 
 #### JS
 
@@ -201,7 +201,7 @@ const fileData = fs.readFileSync(filePath, { encoding: 'base64' });
 
 docuseal.configure({ key: 'API_KEY', url: 'https://api.docuseal.com' });
 
-const submission = await docuseal.createTemplateFromPdf({
+const submission = await docuseal.createSubmissionFromPdf({
   name: 'Rental Agreement',
   documents: [
     {
@@ -283,7 +283,7 @@ submission = Docuseal.create_submission_from_pdf(
 $filePath = 'path/to/your/file.pdf';
 $fileData = base64_encode(file_get_contents($filePath));
 
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmissionFromPdf([
   'name' => 'Rental Agreement',
@@ -381,5 +381,5 @@ submission, err := ds.CreateSubmissionFromPdf(context.Background(), &docuseal.Cr
 
 ### Learn more
 
-- [REST API Reference](https://www.docuseal.com/docs/api#create-a-template-from-pdf)
+- [REST API Reference](https://www.docuseal.com/docs/api#create-a-submission-from-pdf)
 - [PDF text tags example file](https://www.docuseal.com/examples/fieldtags.pdf)

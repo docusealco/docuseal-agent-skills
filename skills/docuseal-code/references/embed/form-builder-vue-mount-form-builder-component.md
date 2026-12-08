@@ -35,7 +35,7 @@ export default {
     }
   },
   mounted () {
-    fetch('/your_backend/docuseal/init_builder', {
+    fetch('/your_backend/docuseal_builder/init', {
       method: 'POST'
     }).then(async (resp) => {
       const { jwt } = await resp.json()

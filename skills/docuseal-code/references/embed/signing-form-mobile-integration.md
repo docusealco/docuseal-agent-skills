@@ -99,7 +99,7 @@ class ViewController: UIViewController, WKNavigationDelegate {
   }
 
   func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-    print("Failed to load page: (error.localizedDescription)")
+    print("Failed to load page: \(error.localizedDescription)")
   }
 }
 ```

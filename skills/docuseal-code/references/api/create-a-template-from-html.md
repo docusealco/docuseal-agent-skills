@@ -20,7 +20,7 @@ The API endpoint provides the functionality to seamlessly generate a PDF documen
 | `shared_link` | `boolean` | no | Set to `true` to make the template available via a shared link. This will allow anyone with the link to create a submission from this template. Default: `true` |
 | `documents` | `array[]` | no | The list of documents built from HTML. Can be used to create a template with multiple documents. Leave `documents` param empty when using a top-level `html` param for a template with a single document. |
 | `documents[].html` | `string` | yes | HTML template with field tags. Example: `<p>Lorem Ipsum is simply dummy text of the <text-field name="Industry" role="First Party" required="false" style="width: 80px; height: 16px; display: inline-block; margin-bottom: -4px"> </text-field> and typesetting industry</p> ` |
-| `documents[].name` | `string` | no | Document name. Random uuid will be assigned when not specified. Example: `Test Document` |
+| `documents[].name` | `string` | no | Document name. Template name is used when not specified. Example: `Test Document` |
 
 ## Code Examples
 
@@ -230,6 +230,8 @@ and typesetting industry</p>
   "id": 3,
   "slug": "ZQpF222rFBv71q",
   "name": "Demo Template",
+  "preferences": {},
+  "variables_schema": {},
   "schema": [
     {
       "name": "Demo Template",
@@ -280,7 +282,9 @@ and typesetting industry</p>
     {
       "id": 3,
       "uuid": "09a8bc73-a7a9-4fd9-8173-95752bdf0af5",
-      "url": "https://docuseal.com/file/hash/Test%20Template.pdf"
+      "url": "https://docuseal.com/file/hash/Demo%20Template.pdf",
+      "preview_image_url": "https://docuseal.com/file/hash/0.jpg",
+      "filename": "Demo Template.pdf"
     }
   ]
 }

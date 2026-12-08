@@ -1,6 +1,6 @@
 # Hosts Configuration — Signing Form
 
-DocuSeal runs in three environments. Pick the correct `src` URL and — for EU Cloud and self-hosted — set the `host`/`data-host` attribute so `<docuseal-form>` talks to the right backend.
+DocuSeal runs in three environments. Pick the correct `src` URL and — for EU Cloud and self-hosted — set the `host` prop (React/Vue/Angular) so `<docuseal-form>` talks to the right backend.
 
 ## Global Cloud (default)
 
@@ -21,13 +21,12 @@ DocuSeal runs in three environments. Pick the correct `src` URL and — for EU C
 
 - App URL: `https://docuseal.eu`
 - CDN: `https://cdn.docuseal.eu`
-- `host`/`data-host` is **required**.
+- `host` prop is **required** (React/Vue/Angular).
 
 ```html
 <script src="https://cdn.docuseal.eu/js/form.js"></script>
 
 <docuseal-form
-  data-host="cdn.docuseal.eu"
   data-src="https://docuseal.eu/d/TEMPLATE_SLUG"
   data-email="signer@example.com">
 </docuseal-form>
@@ -37,14 +36,13 @@ DocuSeal runs in three environments. Pick the correct `src` URL and — for EU C
 
 - App URL: `https://docuseal.yourdomain.com`
 - CDN: `https://docuseal.yourdomain.com`
-- `host`/`data-host` is **required**.
+- `host` prop is **required** (React/Vue/Angular).
 - Serve `form.js` / `builder.js` from the same host as your DocuSeal instance.
 
 ```html
 <script src="https://docuseal.yourdomain.com/js/form.js"></script>
 
 <docuseal-form
-  data-host="docuseal.yourdomain.com"
   data-src="https://docuseal.yourdomain.com/d/TEMPLATE_SLUG"
   data-email="signer@example.com">
 </docuseal-form>
@@ -60,7 +58,7 @@ DocuSeal runs in three environments. Pick the correct `src` URL and — for EU C
 
 ## React / Vue / Angular
 
-Pass the `host` prop in the same way. Example (React, EU Cloud):
+Pass the `host` prop. Example (React, EU Cloud):
 
 ```jsx
 import { DocusealForm } from '@docuseal/react'

@@ -16,13 +16,17 @@ Email address of your SaaS user that opens the document form builder.
 
 Unique string to tag the opened document within the DocuSeal platform and to be able to reopen the form using this unique key.
 
-#### documents_urls[]
+#### document_urls[]
 
 An array with public and downloadable document URLs to be opened in the form builder. Pass empty array to allow users to upload their files.
 
+#### name
+
+New template name when creating a template with `document_urls[]` specified.
+
 #### template_id
 
-ID of the existing template to open in the form builder - leave empty if `documents_urls[]` is specified. Templates can be created via the [HTML API](https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api) or [PDF export API](https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form).
+ID of the existing template to open in the form builder - leave empty if `document_urls[]` is specified. Templates can be created via the [HTML API](https://www.docuseal.com/guides/create-pdf-document-fillable-form-with-html-api) or [PDF text field tags](https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form).
 
 Ensure you never expose API_KEY on your client side; only the generated and signed JWT should be passed to your front-end app.
 
@@ -161,7 +165,7 @@ class Program
 {
   static void Main()
   {
-    var secretKey = Encoding.UTF8.GetBytes("DOCUSEAL_API_KEY"); // Obtain from DocuSeal Console
+    var secretKey = Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("DOCUSEAL_API_KEY")); // Obtain from DocuSeal Console
 
     var token = GenerateJwt(secretKey);
 
@@ -231,6 +235,9 @@ func main() {
   token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
   signedToken, err := token.SignedString([]byte(apiKey))
+  if err != nil {
+    log.Fatal(err)
+  }
 
   fmt.Printf("Generated JWT: %s", signedToken)
 }

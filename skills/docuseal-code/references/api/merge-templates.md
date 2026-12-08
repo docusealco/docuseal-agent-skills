@@ -170,9 +170,11 @@ var template = client.mergeTemplate(MergeTemplateParams.builder()
   "id": 6,
   "slug": "Xc7opTqwwV9P7x",
   "name": "Merged Template",
+  "preferences": {},
+  "variables_schema": {},
   "schema": [
     {
-      "attachment_uuid": "68aa0716-61f0-4535-9ba4-6c00f835b080",
+      "attachment_uuid": "ded62277-9705-4fac-b5dc-58325d4102eb",
       "name": "sample-document"
     }
   ],
@@ -186,7 +188,7 @@ var template = client.mergeTemplate(MergeTemplateParams.builder()
       "areas": [
         {
           "page": 0,
-          "attachment_uuid": "09a8bc73-a7a9-4fd9-8173-95752bdf0af5",
+          "attachment_uuid": "ded62277-9705-4fac-b5dc-58325d4102eb",
           "x": 0.403158189124654,
           "y": 0.04211750189825361,
           "w": 0.100684625476058,
@@ -221,6 +223,7 @@ var template = client.mergeTemplate(MergeTemplateParams.builder()
       "id": 9,
       "uuid": "ded62277-9705-4fac-b5dc-58325d4102eb",
       "url": "https://docuseal.com/file/hash/sample-document.pdf",
+      "preview_image_url": "https://docuseal.com/file/hash/0.jpg",
       "filename": "sample-document.pdf"
     }
   ]

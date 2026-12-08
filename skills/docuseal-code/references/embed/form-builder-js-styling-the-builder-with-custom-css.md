@@ -1,6 +1,6 @@
 ## Styling the Builder with custom CSS
 
-The Template Builder consists of a main section that has both a desktop and a mobile version. Element classes that are displayed only in the mobile version have the `-mobile` suffix. Additionally, the builder includes a modal window for configuring recipients, which opens when the Send button is clicked. This modal window is displayed only if the `with-send-button` attribute is not set to `false` (by default, it is set to `true`).
+The Template Builder consists of a main section that has both a desktop and a mobile version. Element classes that are displayed only in the mobile version have the `-mobile` suffix. Additionally, the builder includes a modal window for configuring recipients, which opens when the Send button is clicked. This modal window is displayed only if the `data-with-send-button` attribute is not set to `false` (by default, it is set to `true`).
 
 Main UI
 
@@ -19,7 +19,6 @@ The main section of the Template Builder contains all the elements required for 
 - `.fields-list-container`
 - `.roles-dropdown`
 - `.fields-list-item`
-- `.field-payment-dropdown`
 - `.field-settings-dropdown`
 - `.field-remove-button`
 - `.fields-grid`
@@ -28,9 +27,7 @@ The main section of the Template Builder contains all the elements required for 
 - `.custom-fields-tab`
 - `.draw-field-container`
 - `.roles-dropdown-label-mobile`
-- `.draw-field-container-mobile`
 - `.roles-dropdown-mobile`
-- `.fields-dropdown-mobile`
 - `.cancel-draw-button`
 - `.field-types-dropdown`
 - `.field-area-container`
@@ -51,7 +48,7 @@ The base modal is a generic modal window that can be used for various purposes. 
 
 Recipients Modal
 
-The recipient configuration modal opens when the Send button is clicked. Its appearance slightly changes when there is more than one recipient. This modal is not displayed if the `with-send-button` attribute is set to `false`. CSS classes for this section:
+The recipient configuration modal opens when the Send button is clicked. Its appearance slightly changes when there is more than one recipient. This modal is not displayed if the `data-with-send-button` attribute is set to `false`. CSS classes for this section:
 
 - `.recipients-modal`
 - `.recipients-modal-title`
@@ -70,17 +67,24 @@ The recipient configuration modal opens when the Send button is clicked. Its app
 - `.recipients-modal-submission-download-button`
 - `.recipients-modal-submission-remove-button`
 - `.recipients-modal-submission-submitter-email`
+- `.recipients-modal-pagination-label`
+- `.recipients-modal-pagination-buttons-container`
+- `.recipients-modal-pagination-prev-button`
+- `.recipients-modal-pagination-prev-disabled-button`
+- `.recipients-modal-pagination-page`
+- `.recipients-modal-pagination-next-button`
+- `.recipients-modal-pagination-next-disabled-button`
 
 #### HTML
 
 ```
 <script src="https://cdn.docuseal.com/js/builder.js"></script>
 
-<docuseal-builder data-token="<TOKEN>">
+<docuseal-builder data-token="JWT_TOKEN">
   <style>
     <!-- YOUR BUILDER CSS THEME -->
   </style>
-</docuseal-form>
+</docuseal-builder>
 ```
 
 #### CSS
@@ -334,11 +338,6 @@ The recipient configuration modal opens when the Send button is clicked. Its app
   color: #ffffff;
 }
 
-.draw-field-container-mobile {
-  background-color: #364153;
-  color: #ffffff;
-}
-
 .roles-dropdown-mobile label {
   background-color: #364153;
   border-color: #101828;
@@ -360,27 +359,6 @@ The recipient configuration modal opens when the Send button is clicked. Its app
 .roles-dropdown-mobile li a.active,
 .roles-dropdown-mobile li a:hover {
   background-color: #1E2839;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobile label {
-  background-color: #364153;
-  border: none;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobile ul {
-  border-radius: 0.25rem;
-  background-color: #364153 !important;
-  border: 1px solid #101828;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobil li a.active,
-.fields-dropdown-mobile li a:hover {
-  border-radius: 0.25rem;
-  background-color: #1E2839 !important;
-  border: none;
   color: #ffffff;
 }
 

@@ -140,6 +140,7 @@ var submission = client.getSubmission(1001);
       "external_id": null,
       "status": "completed",
       "metadata": {},
+      "preferences": {},
       "values": [
         {
           "field": "Full Name",
@@ -172,7 +173,7 @@ var submission = client.getSubmission(1001);
   "submission_events": [
     {
       "id": 1,
-      "submitter_id": 2,
+      "submitter_id": 1,
       "event_type": "view_form",
       "event_timestamp": "2023-12-14T15:47:24.566Z",
       "data": {}

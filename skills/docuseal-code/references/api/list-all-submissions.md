@@ -15,8 +15,8 @@ The API endpoint provides the ability to retrieve a list of available submission
 | `template_folder` | query | `string` | no | Filter submissions by template folder name. |
 | `archived` | query | `boolean` | no | Returns only archived submissions when `true` and only active submissions when `false`. |
 | `limit` | query | `integer` | no | The number of submissions to return. Default value is 10. Maximum value is 100. |
-| `after` | query | `integer` | no | The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submissions. |
-| `before` | query | `integer` | no | The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID less than the specified value. |
+| `after` | query | `integer` | no | The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submissions. |
+| `before` | query | `integer` | no | The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID greater than the specified value. |
 
 ## Code Examples
 
@@ -148,6 +148,7 @@ var submissions = client.getSubmissions(GetSubmissionsParams.builder().limit(10)
           "updated_at": "2023-12-14T15:50:21.799Z",
           "name": "John Doe",
           "phone": "+1234567890",
+          "external_id": null,
           "status": "completed",
           "role": "First Party",
           "metadata": {},

@@ -148,7 +148,7 @@ $docuseal->createSubmissionFromEmails([
   },
   {
     "id": 2,
-    "submission_id": 1,
+    "submission_id": 2,
     "uuid": "884d545b-3396-49f1-8c07-05b8b2a78755",
     "email": "alan.smith@example.com",
     "slug": "SEwc65vHNDH3QS",
@@ -176,7 +176,7 @@ $docuseal->createSubmissionFromEmails([
       "send_sms": false
     },
     "role": "First Party",
-    "embed_src": "SEwc65vHNDH3QS"
+    "embed_src": "https://docuseal.com/s/SEwc65vHNDH3QS"
   }
 ]
 ```

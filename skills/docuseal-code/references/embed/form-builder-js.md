@@ -28,7 +28,6 @@ This component allows you to embed the template builder anywhere on your website
 | Attribute | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `data-token` | `object` | yes | — | JSON Web Token (JWT HS256) with a payload signed using the API key. **Ensure that the JWT token is generated on the backend to prevent unauthorized access to your documents**. See nested properties below. |
-| `data-host` | `string` | no | — | DocuSeal host domain name. Only use this attribute if you are using the on-premises DocuSeal installation or docuseal.eu Cloud. Example: `yourdomain.com` |
 | `data-roles` | `string` | no | — | Comma separated submitter role names to be used by default in the form. Example: `Company,Customer` |
 | `data-fields` | `array` | no | — | A list of default custom fields with `name` to be added to the document. Should contain an array of field properties as a JSON encoded string. Example: `[{ "name": "FIELD_1", "type": "date", "role": "Customer", "default_value": "2021-01-01" }]` See nested properties below. |
 | `data-submitters` | `array` | no | — | A list of default submitters with `role` name to be added to the document. Should contain an array of field properties as a JSON encoded string. Example: `[{ "email": "example@company.com", "name": "John Doe", "phone": "+1234567890", "role": "Customer" }]` See nested properties below. |
@@ -39,9 +38,9 @@ This component allows you to embed the template builder anywhere on your website
 | `data-custom-button-title` | `string` | no | — | Custom button title. This button will be displayed on the top right corner of the form builder. |
 | `data-custom-button-url` | `string` | no | — | Custom button URL. Only absolute URLs are supported. |
 | `data-with-title` | `boolean` | no | `true` | Set `false` to remove document title from the builder. |
-| `email-subject` | `string` | no | — | Email subject for the signature request. Required if `email-body` specified |
-| `email-body` | `string` | no | — | Email body for the signature request. Required if `email-subject` specified |
-| `data-with-send-button` | `boolean` | no | `true` | Show the "Recipients" button. |
+| `data-email-subject` | `string` | no | — | Email subject for the signature request. Required if `data-email-body` specified |
+| `data-email-body` | `string` | no | — | Email body for the signature request. Required if `data-email-subject` specified |
+| `data-with-send-button` | `boolean` | no | `true` | Show the "Send" button. |
 | `data-with-upload-button` | `boolean` | no | `true` | Show the "Upload" button. |
 | `data-with-add-page-button` | `boolean` | no | — | Show the "Add Blank Page" button. |
 | `data-with-sign-yourself-button` | `boolean` | no | `true` | Show the "Sign Yourself" button. |
@@ -58,7 +57,7 @@ This component allows you to embed the template builder anywhere on your website
 | `data-only-defined-fields` | `boolean` | no | — | Allow to add fields only defined in the `data-fields` attribute. |
 | `data-autosave` | `boolean` | no | `true` | Set `false` to disable form changes autosaving. |
 | `data-i18n` | `string` | no | `{}` | JSON encoded string that contains i18n keys to replace the default UI text with custom values. See [template\_builder/i18n.js](https://github.com/docusealco/docuseal/blob/master/app/javascript/template_builder/i18n.js) for available i18n keys. |
-| `data-language` | `string` | no | `en` | UI language, 'en', 'es', 'de', 'fr', 'pt', 'nl', 'he', 'ar' languages are available. |
+| `data-language` | `string` | no | `en` | UI language, 'en', 'es', 'it', 'de', 'fr', 'pt', 'nl', 'he', 'ar' languages are available. |
 | `data-background-color` | `string` | no | — | The form builder background color. Only HEX color codes are supported. Example: `#ffffff` |
 | `data-custom-css` | `string` | no | — | Custom CSS styles to be applied to the form builder. Example: `#sign_yourself_button { background-color: #FFA500; }` |
 
@@ -87,7 +86,7 @@ This component allows you to embed the template builder anywhere on your website
 | `description` | `string` | no | Field description displayed on the signing form. Supports Markdown. |
 | `width` | `number` | no | Field width in pixels. |
 | `height` | `number` | no | Field height in pixels. |
-| `format` | `string` | no | Field format. Depends on the field type. |
+| `preferences` | `object` | no | Field display preferences. See nested properties below. |
 | `options` | `array` | no | Field options. Required for the select field type. |
 | `validation` | `object` | no | Field validation rules. See nested properties below. |
 
@@ -112,7 +111,7 @@ This component allows you to embed the template builder anywhere on your website
 | `description` | `string` | no | Field description displayed on the signing form. Supports Markdown. |
 | `width` | `number` | no | Field width in pixels. |
 | `height` | `number` | no | Field height in pixels. |
-| `format` | `string` | no | Field format. Depends on the field type. |
+| `preferences` | `object` | no | Field display preferences. See nested properties below. |
 | `options` | `array` | no | Field options. Required for the select field type. |
 | `validation` | `object` | no | Field validation rules. See nested properties below. |
 

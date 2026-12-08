@@ -1,6 +1,6 @@
 ## Styling the Signing Form with custom CSS
 
-The signing form is divided into four main parts: Start Form, Main Form, Completed Form, and Submitted Form.   
+The signing form is divided into five main parts: Start Form, Main Form, Completed Form, Submitted Form, and Expired Form.   
  Some sections may not be displayed depending on the form settings; however, the Main Form is always visible.
 
 Start Form
@@ -112,6 +112,7 @@ export default {
     }
   }
 }
+</script>
 ```
 
 #### CSS

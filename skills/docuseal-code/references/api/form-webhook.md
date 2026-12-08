@@ -7,7 +7,7 @@ During the form filling and signing process, 4 types of events may occur and are
 - **'form.completed'** event is triggered upon successful form completion and signing by one of the parties.
 - **'form.declined'** event is triggered when a signer declines the submission.
 
- It's important to note that each of these events contain information available at the time of dispatch, so some data may be missing or incomplete depending on the specific event. Failed webhook requests (4xx, 5xx) are automatically retried multiple times within 48 hours (every 2^attempt minutes) for all production accounts.
+ It's important to note that each of these events contain information available at the time of dispatch, so some data may be missing or incomplete depending on the specific event. Failed webhook requests (4xx, 5xx) are automatically retried multiple times within 48 hours, or up to 6 days for 'form.completed' (every 2^attempt minutes).
 
 ## Event Types
 
@@ -32,6 +32,7 @@ During the form filling and signing process, 4 types of events may occur and are
   "timestamp": "2023-09-24T13:48:36Z",
   "data": {
     "id": 1,
+    "submission_id": 12,
     "email": "john.doe@example.com",
     "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
     "ip": "132.216.88.83",
@@ -82,10 +83,6 @@ During the form filling and signing process, 4 types of events may occur and are
       {
         "field": "Signature",
         "value": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/signature.png"
-      },
-      {
-        "field": "Signature",
-        "value": "John Doe"
       }
     ],
     "metadata": {

@@ -23,7 +23,7 @@ The API endpoint allows you to update submitter details, pre-fill or update fiel
 | `send_sms` | `boolean` | no | Set `true` to re-send signature request via phone number SMS. Default: `false` |
 | `reply_to` | `string` | no | Specify Reply-To address to use in the notification emails. |
 | `completed` | `boolean` | no | Pass `true` to mark submitter as completed and auto-signed via API. |
-| `metadata` | `object` | no | Metadata object with additional submitter information. Example: `{ "customField": "value" }` |
+| `metadata` | `object` | no | Metadata object with additional submitter information. Example: `{"customField":"value"}` |
 | `completed_redirect_url` | `string` | no | Submitter specific URL to redirect to after the submission completion. |
 | `require_phone_2fa` | `boolean` | no | Set to `true` to require phone 2FA verification via a one-time code sent to the phone number in order to access the documents. Default: `false` |
 | `require_email_2fa` | `boolean` | no | Set to `true` to require email 2FA verification via a one-time code sent to the email address in order to access the documents. Default: `false` |
@@ -35,12 +35,6 @@ The API endpoint allows you to update submitter details, pre-fill or update fiel
 | `fields[].default_value` | `string / integer / number / boolean / array` | no | Default value of the field. Use base64 encoded file or a public URL to the image file to set default signature or image fields. Example: `Acme` |
 | `fields[].readonly` | `boolean` | no | Set `true` to make it impossible for the submitter to edit predefined field value. Default: `false` |
 | `fields[].required` | `boolean` | no | Set `true` to make the field required. |
-| `fields[].validation` | `object` | no | Field validation rules. |
-| `fields[].validation.pattern` | `string` | no | HTML field validation pattern string based on https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern specification. Example: `[A-Z]{4}` |
-| `fields[].validation.message` | `string` | no | A custom error message to display on validation failure. |
-| `fields[].validation.min` | `number / string` | no | Minimum allowed number value or date depending on field type. |
-| `fields[].validation.max` | `number / string` | no | Maximum allowed number value or date depending on field type. |
-| `fields[].validation.step` | `number` | no | Increment step for number field. Pass 1 to accept only integers, or 0.01 to accept decimal currency. |
 | `fields[].preferences` | `object` | no | Field display preferences. |
 | `fields[].preferences.font_size` | `integer` | no | Font size of the field value in pixels. Example: `12` |
 | `fields[].preferences.font_type` | `string` | no | Font type of the field value. Values: `bold`, `italic`, `bold_italic`. |
@@ -49,10 +43,10 @@ The API endpoint allows you to update submitter details, pre-fill or update fiel
 | `fields[].preferences.background` | `string` | no | Field box background color. Example: `black` |
 | `fields[].preferences.align` | `string` | no | Horizontal alignment of the field text value. Default: `left` Values: `left`, `center`, `right`. |
 | `fields[].preferences.valign` | `string` | no | Vertical alignment of the field text value. Default: `center` Values: `top`, `center`, `bottom`. |
-| `fields[].preferences.format` | `string` | no | The data format for different field types. - Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY). - Signature field: accepts drawn, typed, drawn\_or\_typed (default), or upload. - Number field: accepts currency formats such as usd, eur, gbp. Example: `DD/MM/YYYY` |
+| `fields[].preferences.format` | `string` | no | The data format for different field types. - Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others). - Signature field: accepts drawn, typed, drawn\_or\_typed, drawn\_or\_upload, or upload (all options are available by default). - Number field: accepts currency formats such as usd, eur, gbp. Example: `DD/MM/YYYY` |
 | `fields[].preferences.price` | `number` | no | Price value of the payment field. Only for payment fields. Example: `99.99` |
 | `fields[].preferences.currency` | `string` | no | Currency value of the payment field. Only for payment fields. Default: `USD` Values: `USD`, `EUR`, `GBP`, `CAD`, `AUD`, `CHF`, `SEK`. |
-| `fields[].preferences.mask` | `integer / boolean` | no | Set `true` to make sensitive data masked on the document. Default: `false` |
+| `fields[].preferences.mask` | `integer / boolean` | no | Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4). Default: `false` |
 | `fields[].preferences.reasons` | `array[]` | no | An array of signature reasons to choose from. |
 
 ## Code Examples
@@ -258,7 +252,7 @@ var submitter = client.updateSubmitter(500001, UpdateSubmitterParams.builder()
   ],
   "documents": [],
   "role": "First Party",
-  "embed_src": "https://docuseal.com/s/pAMimKcyrLjqVt"
+  "embed_src": "https://docuseal.com/s/dsEeWrhRD8yDXT"
 }
 ```
 

@@ -26,7 +26,6 @@ Pass the `embed_src` value directly to the `src` prop of the `<DocusealForm />` 
 
 ```
 import express from 'express';
-import axios from 'axios';
 import docuseal from "@docuseal/api";
 
 const app = express();
@@ -49,7 +48,7 @@ app.post('/your_backend/api/init_form', async (req, res) => {
     ]
   });
 
-  const slug = submission.slug;
+  const slug = submission.submitters[0].slug;
   res.json({ slug });
 });
 
@@ -155,7 +154,7 @@ submission = Docuseal.create_submission({
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmission([
   'template_id' => 1000001,
@@ -261,13 +260,13 @@ curl -X POST https://api.docuseal.com/submissions \
 
 ```
 import React, { useState, useEffect } from 'react';
-import DocusealForm from '@docuseal/react';
+import { DocusealForm } from '@docuseal/react';
 
 const App = () => {
   const [slug, setSlug] = useState('');
 
   useEffect(() => {
-    fetch('/your_backend/api/init_form')
+    fetch('/your_backend/api/init_form', { method: 'POST' })
       .then(async (resp) => {
         const { slug } = await resp.json();
         setSlug(slug);

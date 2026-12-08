@@ -21,7 +21,7 @@ export default function Home() {
   const [token, setToken] = useState(null);
 
   useEffect(() => {
-    fetch('/your_backend/docuseal_builder/init').then(async (resp) => {
+    fetch('/your_backend/docuseal_builder/init', { method: 'POST' }).then(async (resp) => {
       // API should respond with JWT generated on your backend
       const { jwt } = await resp.json()
 

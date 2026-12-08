@@ -15,8 +15,8 @@ The API endpoint provides the ability to retrieve a list of available document t
 | `archived` | query | `boolean` | no | List only archived templates instead of active ones. |
 | `shared` | query | `boolean` | no | List templates shared with test mode. |
 | `limit` | query | `integer` | no | The number of templates to return. Default value is 10. Maximum value is 100. |
-| `after` | query | `integer` | no | The unique identifier of the template to start the list from. It allows you to receive only templates with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of templates. |
-| `before` | query | `integer` | no | The unique identifier of the template to end the list with. It allows you to receive only templates with an ID less than the specified value. |
+| `after` | query | `integer` | no | The unique identifier of the template to start the list from. It allows you to receive only templates with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of templates. |
+| `before` | query | `integer` | no | The unique identifier of the template to end the list with. It allows you to receive only templates with an ID greater than the specified value. |
 
 ## Code Examples
 
@@ -123,10 +123,11 @@ var templates = client.getTemplates(GetTemplatesParams.builder().limit(10).build
       "slug": "iRgjDX7WDK6BRo",
       "name": "Example Template",
       "preferences": {},
+      "variables_schema": {},
       "schema": [
         {
           "attachment_uuid": "d94e615f-76e3-46d5-8f98-36bdacb8664a",
-          "name": "example-document"
+          "name": "sample-document"
         }
       ],
       "fields": [
@@ -176,7 +177,7 @@ var templates = client.getTemplates(GetTemplatesParams.builder().limit(10).build
           "uuid": "d94e615f-76e3-46d5-8f98-36bdacb8664a",
           "url": "https://docuseal.com/file/hash/sample-document.pdf",
           "preview_image_url": "https://docuseal.com/file/hash/0.jpg",
-          "filename": "example-document.pdf"
+          "filename": "sample-document.pdf"
         }
       ]
     }
@@ -184,7 +185,7 @@ var templates = client.getTemplates(GetTemplatesParams.builder().limit(10).build
   "pagination": {
     "count": 1,
     "next": 1,
-    "prev": 2
+    "prev": 1
   }
 }
 ```

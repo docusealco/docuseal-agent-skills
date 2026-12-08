@@ -19,7 +19,6 @@ The main section of the Template Builder contains all the elements required for 
 - `.fields-list-container`
 - `.roles-dropdown`
 - `.fields-list-item`
-- `.field-payment-dropdown`
 - `.field-settings-dropdown`
 - `.field-remove-button`
 - `.fields-grid`
@@ -28,9 +27,7 @@ The main section of the Template Builder contains all the elements required for 
 - `.custom-fields-tab`
 - `.draw-field-container`
 - `.roles-dropdown-label-mobile`
-- `.draw-field-container-mobile`
 - `.roles-dropdown-mobile`
-- `.fields-dropdown-mobile`
 - `.cancel-draw-button`
 - `.field-types-dropdown`
 - `.field-area-container`
@@ -70,6 +67,13 @@ The recipient configuration modal opens when the Send button is clicked. Its app
 - `.recipients-modal-submission-download-button`
 - `.recipients-modal-submission-remove-button`
 - `.recipients-modal-submission-submitter-email`
+- `.recipients-modal-pagination-label`
+- `.recipients-modal-pagination-buttons-container`
+- `.recipients-modal-pagination-prev-button`
+- `.recipients-modal-pagination-prev-disabled-button`
+- `.recipients-modal-pagination-page`
+- `.recipients-modal-pagination-next-button`
+- `.recipients-modal-pagination-next-disabled-button`
 
 #### Vue
 
@@ -89,12 +93,18 @@ export default {
   components: {
     DocusealBuilder
   },
+  data () {
+    return {
+      token: 'JWT_TOKEN' // generated on your backend
+    }
+  },
   computed: {
     customCss () {
       return `YOUR BUILDER CSS THEME HERE`
     }
   }
 }
+</script>
 ```
 
 #### CSS
@@ -348,11 +358,6 @@ export default {
   color: #ffffff;
 }
 
-.draw-field-container-mobile {
-  background-color: #364153;
-  color: #ffffff;
-}
-
 .roles-dropdown-mobile label {
   background-color: #364153;
   border-color: #101828;
@@ -374,27 +379,6 @@ export default {
 .roles-dropdown-mobile li a.active,
 .roles-dropdown-mobile li a:hover {
   background-color: #1E2839;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobile label {
-  background-color: #364153;
-  border: none;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobile ul {
-  border-radius: 0.25rem;
-  background-color: #364153 !important;
-  border: 1px solid #101828;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobil li a.active,
-.fields-dropdown-mobile li a:hover {
-  border-radius: 0.25rem;
-  background-color: #1E2839 !important;
-  border: none;
   color: #ffffff;
 }
 

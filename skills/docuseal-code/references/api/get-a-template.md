@@ -113,10 +113,11 @@ var template = client.getTemplate(1000001);
   "slug": "iRgjDX7WDK6BRo",
   "name": "Example Template",
   "preferences": {},
+  "variables_schema": {},
   "schema": [
     {
       "attachment_uuid": "d94e615f-76e3-46d5-8f98-36bdacb8664a",
-      "name": "example-document"
+      "name": "sample-document"
     }
   ],
   "fields": [
@@ -166,7 +167,7 @@ var template = client.getTemplate(1000001);
       "uuid": "d94e615f-76e3-46d5-8f98-36bdacb8664a",
       "url": "https://docuseal.com/file/hash/sample-document.pdf",
       "preview_image_url": "https://docuseal.com/file/hash/0.jpg",
-      "filename": "example-document.pdf"
+      "filename": "sample-document.pdf"
     }
   ]
 }

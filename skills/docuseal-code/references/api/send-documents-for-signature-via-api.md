@@ -20,7 +20,7 @@ Specifies the designated role of each participant (e.g., 'Director', 'Contractor
 
 Pass `'preserved'` order to send email only to the first signer party; the second party will receive an email after the document is signed by the first party. Pass `'random'` to send emails to all parties right away to allow them to sign in random order.
 
-Upon a successful request, specified submitters of the document will receive an email invitation to click on the link to fill and sign the document.
+Upon a successful request, the first signing party will receive an email invitation to click on the link to fill and sign the document. Other parties receive their invitations after the previous party signs. With `order: 'random'`, all parties receive the invitation right away.
 
 #### JS
 
@@ -31,7 +31,6 @@ docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
 
 const submission = await docuseal.createSubmission({
   template_id: 1000001,
-  send_email: false,
   submitters: [
     {
       email: 'john.doe@example.com',
@@ -54,7 +53,6 @@ docuseal.configure({ key: "API_KEY", url: "https://api.docuseal.com" });
 
 const submission = await docuseal.createSubmission({
   template_id: 1000001,
-  send_email: false,
   submitters: [
     {
       email: 'john.doe@example.com',
@@ -78,7 +76,6 @@ docuseal.url = "https://api.docuseal.com"
 
 submission = docuseal.create_submission({
   "template_id": 1000001,
-  "send_email": False,
   "submitters": [
     {
       "email": "john.doe@example.com",
@@ -102,7 +99,6 @@ Docuseal.url = "https://api.docuseal.com"
 
 submission = Docuseal.create_submission({
   template_id: 1000001,
-  send_email: false,
   submitters: [
     {
       email: 'john.doe@example.com',
@@ -119,11 +115,10 @@ submission = Docuseal.create_submission({
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmission([
   'template_id' => 1000001,
-  'send_email' => false,
   'submitters' => [
     [
       'email' => 'john.doe@example.com',
@@ -153,7 +148,6 @@ var submission = client.createSubmission(CreateSubmissionParams.builder()
         .email("roe.moe@example.com")
         .role("Contractor")
         .build()))
-    .sendEmail(false)
     .build());
 ```
 
@@ -165,7 +159,6 @@ var client = new DocusealClient("API_KEY", "https://api.docuseal.com");
 var submission = await client.CreateSubmissionAsync(new CreateSubmissionParams
 {
     TemplateId = 1000001,
-    SendEmail = false,
     Submitters = [
         new CreateSubmissionSubmitterParams
         {
@@ -191,7 +184,6 @@ ds := docuseal.NewClient(
 
 submission, err := ds.CreateSubmission(context.Background(), &docuseal.CreateSubmissionParams{
 	TemplateID: 1000001,
-	SendEmail: docuseal.Bool(false),
 	Submitters: []*docuseal.CreateSubmissionSubmitterParams{
 		{
 			Email: "john.doe@example.com",
@@ -213,7 +205,6 @@ curl -X POST https://api.docuseal.com/submissions \
   --header "Content-Type: application/json" \
   --data '{
     "template_id": 1000001,
-    "send_email": false,
     "submitters": [
       { "email": "john.doe@example.com", "role": "Director" },
       { "email": "roe.moe@example.com", "role": "Contractor" }
@@ -262,7 +253,7 @@ Custom email message body, can contain the following variables:
 | `{{submitters[1].FieldName}}` | Form field value of the first party |
 | `{{documents.link}}` | Link to view and download the documents |
 
-Upon a successful request, specified submitters of the document will receive an email invitation with a custom message.
+Upon a successful request, the first signing party will receive an email invitation with a custom message, and other parties receive it after the previous party signs. With `order: 'random'`, all parties receive it right away.
 
 #### JS
 
@@ -373,7 +364,7 @@ submission = Docuseal.create_submission({
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmission([
   'template_id' => 1000001,
@@ -478,7 +469,7 @@ submission, err := ds.CreateSubmission(context.Background(), &docuseal.CreateSub
 curl -X POST https://api.docuseal.com/submissions \
   --header "X-Auth-Token: YOUR_API_KEY" \
   --header "Content-Type: application/json" \
-  --data'{
+  --data '{
     "template_id": 1000001,
     "message": {
       "subject": "Custom Subject",

@@ -189,6 +189,7 @@ var submission = client.updateSubmission(1001, UpdateSubmissionParams.builder()
       "external_id": null,
       "status": "completed",
       "metadata": {},
+      "preferences": {},
       "values": [
         {
           "field": "Full Name",

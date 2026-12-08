@@ -17,6 +17,7 @@ Webhook payload includes the `"external_id"` value which works as an identifier 
   "timestamp": "2023-09-24T13:48:36Z",
   "data": {
     "id": 1,
+    "submission_id": 12,
     "email": "john.doe@example.com",
     "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
     "ip": "132.216.88.83",
@@ -67,10 +68,6 @@ Webhook payload includes the `"external_id"` value which works as an identifier 
       {
         "field": "Signature",
         "value": "https://docuseal.com/file/eyJfcmFpbHMiOnsib/signature.png"
-      },
-      {
-        "field": "Signature",
-        "value": "John Doe"
       }
     ],
     "metadata": {
@@ -92,7 +89,9 @@ Webhook payload includes the `"external_id"` value which works as an identifier 
 
 Documents can be downloaded from DocuSeal using the following API request:  
 `GET https://api.docuseal.com/submitters?external_id=value`  
- This API responds with the `documents[]` array that contains downloadable PDF URLs. Submitters (aka Signers) can be filtered with the specified `external_id` to make it easier to map documents to records in your database.
+ This API responds with the `data[]` array of submitters, each with the `documents[]` array that contains downloadable PDF URLs. Submitters (aka Signers) can be filtered with the specified `external_id` to make it easier to map documents to records in your database. The `documents[]` array stays empty until the submitter signs the document.
+
+The audit trail PDF is available once all parties have signed the document. Its URL is returned in the `audit_log_url` field of the [submission.completed](https://www.docuseal.com/docs/api#submission-webhook) webhook payload and of the [Get a submission](https://www.docuseal.com/docs/api#get-a-submission) API response. Until the submission is completed, `audit_log_url` is `null`.
 
 #### JS
 
@@ -139,7 +138,7 @@ Docuseal.list_submitters({ external_id: 'customer_123' })
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $docuseal->listSubmitters(['external_id' => 'customer_123']);
 ```
@@ -181,7 +180,7 @@ curl --request GET \
 
 ## Document URL expiration
 
-Document URLs returned by the API and webhooks are **temporary** and expire after **40 minutes** by default. After expiration, these URLs will return a `404` error.
+Document and audit trail URLs returned by the API and webhooks are **temporary** and expire after **40 minutes** by default. After expiration, these URLs will return a `403` error.
 
 **Do not store document URLs in your database.** A common mistake is to save the URL from a webhook or API response and try to use it later for downloading. Since the URL expires, any stored link will stop working after a short period of time.
 

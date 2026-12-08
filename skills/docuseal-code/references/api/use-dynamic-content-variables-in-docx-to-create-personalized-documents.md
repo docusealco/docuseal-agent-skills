@@ -40,7 +40,7 @@ Here is an example of a DOCX table generated with a for loop and array variables
 
  Example: 
 
-| **[[for:items]]** - **[[item.name]]** (**[[item.quantity]]**) **[[end]]** |
+| **[[for:invoices]]** - **[[invoice.name]]** (**[[invoice.quantity]]**) **[[end]]** |
 
 #### JSON
 
@@ -147,7 +147,7 @@ Name of the field in the template.
 
 #### type
 
-Field type can be one of the following types: `text`, `signature`, `initials`, `date`, `datenow`, `image`, `file`, `payment`, `stamp`, `select`, `checkbox`, `multiple`, `radio`, `phone`, `verification`, `kba`.
+Field type can be one of the following types: `text`, `number`, `signature`, `initials`, `date`, `datenow`, `image`, `file`, `payment`, `stamp`, `select`, `checkbox`, `multiple`, `radio`, `phone`, `verification`, `kba`.
 
 #### role
 
@@ -179,7 +179,7 @@ The field description displayed after the field name or title in the signing int
 
 #### options
 
-Comma separated list of options for `select` and `radio` field types.
+Comma separated list of options for `select`, `radio` and `multiple` field types.
 
 #### condition
 
@@ -195,10 +195,10 @@ Absolute height of the field in pixels. This attribute is optional; font size he
 
 #### format
 
-The data format for date and signature fields. Possible values depend on the field type:
+The data format for date, signature and number fields. Possible values depend on the field type:
 
-- `date` field can be, for example: `DD/MM/YYYY` (default `MM/DD/YYYY`)
-- `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `upload` (default `drawn_or_typed`)
+- `date` field can be, for example: `DD/MM/YYYY` (default `MM/DD/YYYY` for US English accounts, `DD/MM/YYYY` for others)
+- `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `drawn_or_upload`, `upload` (all options are available by default)
 - `number` field can accept `usd`, `eur`, `gbp` currency formats
 
 Learn more about using embedded field text tags in the [Use embedded text field tags in the PDF to create a fillable form](https://www.docuseal.com/guides/use-embedded-text-field-tags-in-the-pdf-to-create-a-fillable-form) guide.
@@ -222,7 +222,7 @@ Learn more about using embedded field text tags in the [Use embedded text field 
 
 Use `POST https://api.docuseal.com/submissions/docx` API to create a one-off submission request document from the given DOCX with content variables and embedded text field tags.
 
-API request body should contain JSON payload with `"file": '...'` encoded as base64 string value.
+API request body should contain JSON payload with a `documents` array, where each document has a `name` and a `"file": '...'` value as a base64 string or a downloadable file URL. Pass a top-level `variables` object with values for the DOCX content variables and a `submitters` array.
 
 #### JS
 
@@ -385,7 +385,7 @@ submission = Docuseal.create_submission_from_docx(
 $filePath = 'path/to/your/file.docx';
 $fileData = base64_encode(file_get_contents($filePath));
 
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmissionFromDocx([
   'name' => 'Rental Agreement',
@@ -394,7 +394,7 @@ $submission = $docuseal->createSubmissionFromDocx([
     'is_vip' => true,
     'items' => ['Item A', 'Item B', 'Item C'],
     'table_rows' => [
-      ['number' => '1', 'name' => 'Item A', 'quantity' => '2', 'price' => '50.00', 'total' => '100 .00'],
+      ['number' => '1', 'name' => 'Item A', 'quantity' => '2', 'price' => '50.00', 'total' => '100.00'],
       ['number' => '2', 'name' => 'Item B', 'quantity' => '1', 'price' => '150.00', 'total' => '150.00']
     ],
     'html_paragraph' => '<p><b style="color: #1976D2; text-decoration: underline;">50 Dell XPS 15 Laptops</b> Monitors</p>',

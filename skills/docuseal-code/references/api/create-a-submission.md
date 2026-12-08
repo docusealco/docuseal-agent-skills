@@ -16,7 +16,7 @@ This API endpoint allows you to create signature requests (submissions) for a do
 | `bcc_completed` | `string` | no | Specify BCC address to send signed documents to after the completion. |
 | `reply_to` | `string` | no | Specify Reply-To address to use in the notification emails. |
 | `expire_at` | `string` | no | Specify the expiration date and time after which the submission becomes unavailable for signature. Example: `2024-09-01 12:00:00 UTC` |
-| `variables` | `object` | no | Dynamic content variables object. Variable values can be strings, numbers, arrays, objects, or HTML content used to generate styled text, paragraphs, and tables in dynamic template documents. Example: `{variable_name: "value"}` |
+| `variables` | `object` | no | Dynamic content variables object. Variable values can be strings, numbers, arrays, objects, or HTML content used to generate styled text, paragraphs, and tables in dynamic template documents. Example: `{"variable_name":"value"}` |
 | `message` | `object` | no | Custom signature request email message. |
 | `message.subject` | `string` | no | Custom signature request email subject. |
 | `message.body` | `string` | no | Custom signature request email body. Can include variables such as {{template.name}}, {{submission.name}}, {{submitter.link}}, {{account.name}}. |
@@ -28,7 +28,7 @@ This API endpoint allows you to create signature requests (submissions) for a do
 | `submitters[].values` | `object` | no | An object with pre-filled values for the submission. Use field names for keys of the object. For more configurations see `fields` param. |
 | `submitters[].external_id` | `string` | no | Your application-specific unique string key to identify this submitter within your app. |
 | `submitters[].completed` | `boolean` | no | Pass `true` to mark submitter as completed and auto-signed via API. |
-| `submitters[].metadata` | `object` | no | Metadata object with additional submitter information. Example: `{ "customField": "value" }` |
+| `submitters[].metadata` | `object` | no | Metadata object with additional submitter information. Example: `{"customField":"value"}` |
 | `submitters[].send_email` | `boolean` | no | Set `false` to disable signature request emails sending only for this submitter. Default: `true` |
 | `submitters[].send_sms` | `boolean` | no | Set `true` to send signature request via phone number and SMS. Default: `false` |
 | `submitters[].reply_to` | `string` | no | Specify Reply-To address to use in the notification emails for this submitter. |

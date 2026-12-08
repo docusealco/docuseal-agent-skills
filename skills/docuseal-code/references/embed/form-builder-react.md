@@ -65,7 +65,7 @@ const App = () => {
 | `preview` | `boolean` | no | — | Show template in preview mode without ability to edit it. |
 | `inputMode` | `boolean` | no | — | Open template in data input mode to prefill fields with default values. |
 | `autosave` | `boolean` | no | `true` | Set `false` to disable form changes autosaving. |
-| `language` | `string` | no | `en` | UI language, 'en', 'es', 'de', 'fr', 'pt', 'nl', 'he', 'ar' languages are available. |
+| `language` | `string` | no | `en` | UI language, 'en', 'es', 'it', 'de', 'fr', 'pt', 'nl', 'he', 'ar' languages are available. |
 | `i18n` | `object` | no | `{}` | Object that contains i18n keys to replace the default UI text with custom values. See [template\_builder/i18n.js](https://github.com/docusealco/docuseal/blob/master/app/javascript/template_builder/i18n.js) for available i18n keys. |
 | `backgroundColor` | `string` | no | — | The form builder background color. Only HEX color codes are supported. Example: `#ffffff` |
 | `customCss` | `string` | no | — | Custom CSS styles to be applied to the form builder. Example: `#sign_yourself_button { background-color: #FFA500; }` |
@@ -102,7 +102,7 @@ const App = () => {
 | `description` | `string` | no | Field description displayed on the signing form. Supports Markdown. |
 | `width` | `number` | no | Field width in pixels. |
 | `height` | `number` | no | Field height in pixels. |
-| `format` | `string` | no | Field format. Depends on the field type. |
+| `preferences` | `object` | no | Field display preferences. See nested properties below. |
 | `options` | `array` | no | Field options. Required for the select field type. |
 | `validation` | `object` | no | Field validation rules. See nested properties below. |
 
@@ -127,7 +127,7 @@ const App = () => {
 | `description` | `string` | no | Field description displayed on the signing form. Supports Markdown. |
 | `width` | `number` | no | Field width in pixels. |
 | `height` | `number` | no | Field height in pixels. |
-| `format` | `string` | no | Field format. Depends on the field type. |
+| `preferences` | `object` | no | Field display preferences. See nested properties below. |
 | `options` | `array` | no | Field options. Required for the select field type. |
 | `validation` | `object` | no | Field validation rules. See nested properties below. |
 

@@ -11,24 +11,18 @@ Once the installation is complete, you'll need to import the component in the re
 
 Trigger the API call to your backend endpoint to retrieve a JSON Web Token (JWT) generated on the previous step. The `ngOnInit` method triggers the API request upon component mount, fetching the JWT asynchronously.
 
-### Learn more
-
-- [Embed API Reference](form-builder-angular.md)
-- [Angular package on GitHub](https://github.com/docusealco/docuseal-angular)
-- [Node.js Example Project](https://github.com/docusealco/docuseal-nodejs-demo)
-- [Embedded Demo App](https://embed.docuseal.tech/)
-
 #### Angular
 
 ```
 import { Component, OnInit } from '@angular/core';
+import { NgIf } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { DocusealBuilderComponent } from '@docuseal/angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DocusealBuilderComponent],
+  imports: [NgIf, DocusealBuilderComponent],
   template: `
     <div>
       <ng-container *ngIf="token; else loading">
@@ -50,7 +44,7 @@ export class AppComponent implements OnInit {
   }
 
   private fetchToken(): void {
-    this.http.get<{ jwt: string }>('/your_backend/docuseal_builder/init').subscribe({
+    this.http.post<{ jwt: string }>('/your_backend/docuseal_builder/init', {}).subscribe({
       next: (resp) => {
         // API should respond with JWT generated on your backend
         this.token = resp.jwt;

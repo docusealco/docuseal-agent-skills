@@ -9,7 +9,7 @@ For example, you can use webhooks to get notified when templates are created or 
 1. [Log in](https://docuseal.com/sign_in) to your DocuSeal account.
 2. Click on your user initials in the top right corner and select [**Console.**](https://console.docuseal.com)
 3. In the left menu, select **Webhooks**.
-4. On the opened page, you will see a form to create a new webhook. If you already have webhooks set up, they will be listed here. To create a new webhook, click **New Webhook** in the top right corner.
+4. On the opened page, you will see a form to create a new webhook. If you already have webhooks, click **New Webhook** in the top right corner to add another one.
 5. Enter the URL where you want to receive event notifications.
 6. Below the input field, select the event types you want to receive notifications for.
 7. Click **Save** to create the new webhook.
@@ -17,7 +17,7 @@ For example, you can use webhooks to get notified when templates are created or 
 
 ## How to Add a Webhook Secret to All Notifications
 
-1. After creating a new webhook, click the **Security** button in the top right corner and open the **Secret** tab.
+1. After creating a new webhook, open its page, click the **Security** button in the top right corner and open the **Secret** tab.
 2. In the opened window, enter your secret key and value.
 3. Click **Save** to store the secret key.
 4. Done! All webhook notifications will now include your secret key-value pair in the request headers. This allows you to verify that the notification was sent from DocuSeal.
@@ -70,6 +70,6 @@ You need the **raw request body** — the exact bytes DocuSeal sent — not a re
      - docker.for.mac.localhost
      - docker.for.win.localhost
 2. Click **Save** to store the new webhook.
-3. Below the URL input field, you will see a command that you can use to start a tunnel, allowing you to receive notifications from DocuSeal.
+3. On the webhook page, below the URL input field, you will see a command that you can use to start a tunnel, allowing you to receive notifications from DocuSeal.
 4. Open a new terminal and run the copied command.
 5. Done! You can now receive event notifications from DocuSeal in your local development environment.

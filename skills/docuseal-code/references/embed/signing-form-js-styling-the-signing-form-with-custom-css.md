@@ -1,11 +1,11 @@
 ## Styling the Signing Form with custom CSS
 
-The signing form is divided into four main parts: Start Form, Main Form, Completed Form, and Submitted Form.   
+The signing form is divided into five main parts: Start Form, Main Form, Completed Form, Submitted Form, and Expired Form.   
  Some sections may not be displayed depending on the form settings; however, the Main Form is always visible.
 
 Start Form
 
-The Start Form is displayed only if the signer's email is not specified (i.e., the email attribute is missing). If the signer's email is always provided, this form does not require customization. CSS classes for this section:
+The Start Form is displayed only if the signer's email is not specified (i.e., the data-email attribute is missing). If the signer's email is always provided, this form does not require customization. CSS classes for this section:
 
 - `.start-form`
 - `.start-form-container`

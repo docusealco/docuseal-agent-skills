@@ -26,7 +26,6 @@ Pass the `embed_src` value directly to the `[src]` input of the `<docuseal-form>
 
 ```
 import express from 'express';
-import axios from 'axios';
 import docuseal from "@docuseal/api";
 
 const app = express();
@@ -49,7 +48,7 @@ app.post('/your_backend/api/init_form', async (req, res) => {
     ]
   });
 
-  const slug = submission.slug;
+  const slug = submission.submitters[0].slug;
   res.json({ slug });
 });
 
@@ -155,7 +154,7 @@ submission = Docuseal.create_submission({
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmission([
   'template_id' => 1000001,
@@ -261,13 +260,14 @@ curl -X POST https://api.docuseal.com/submissions \
 
 ```
 import { Component, OnInit } from '@angular/core';
+import { NgIf } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { DocusealFormComponent } from '@docuseal/angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DocusealFormComponent],
+  imports: [NgIf, DocusealFormComponent],
   template: `
     <div>
       <ng-container *ngIf="slug; else loading">
@@ -279,4 +279,15 @@ import { DocusealFormComponent } from '@docuseal/angular';
     </div>
   `
 })
+export class AppComponent implements OnInit {
+  slug = '';
+
+  constructor(private http: HttpClient) {}
+
+  ngOnInit() {
+    this.http.post<{ slug: string }>('/your_backend/api/init_form', {}).subscribe((data) => {
+      this.slug = data.slug;
+    });
+  }
+}
 ```

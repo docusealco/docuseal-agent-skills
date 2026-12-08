@@ -20,7 +20,7 @@ The default value assigned to the field. Use base64 encoded string to pass image
 
 Set `true` to make it impossible for the signer to edit the pre-filled field value. `false` by default.
 
-Upon a successful request, specified submitters of the document will receive an email invitation to click on the link to fill and sign the document.
+Upon a successful request, the first signing party will receive an email invitation to click on the link to fill and sign the document. Other parties receive their invitations after the previous party signs. With `order: 'random'`, all parties receive the invitation right away.
 
 #### JS
 
@@ -147,7 +147,7 @@ submission = Docuseal.create_submission({
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $submission = $docuseal->createSubmission([
   'template_id' => 1000001,
@@ -267,7 +267,7 @@ submission, err := ds.CreateSubmission(context.Background(), &docuseal.CreateSub
 curl -X POST https://api.docuseal.com/submissions \
   --header "X-Auth-Token: YOUR_API_KEY" \
   --header "Content-Type: application/json" \
-  --data'{
+  --data '{
     "template_id": 1000001,
     "order": "preserved",
     "submitters": [
@@ -288,7 +288,7 @@ Signing documents on behalf of your company as a signing party can be automated 
 
 API request body should contain JSON payload with `"completed": true` value to mark the document as signed by this submitter party. Also request body should contain `fields[]` list to predefine values and to put a signature image with the given URL.
 
-Upon a successful request, all signing parties will receive an email with a signed document.
+Upon a successful request, the document is signed on behalf of this party. If this was the last party to sign, all signing parties will receive an email with a signed document. Otherwise, with the default `preserved` order, the next party receives a signature request email.
 
 #### JS
 
@@ -391,7 +391,7 @@ submitter = Docuseal.update_submitter(500001, {
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $docuseal->updateSubmitter(500001, [
   'completed' => true,

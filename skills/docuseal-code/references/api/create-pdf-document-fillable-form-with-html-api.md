@@ -4,7 +4,7 @@
 
 Prerequisites: Visit [DocuSeal API Console](https://console.docuseal.com/api) to obtain your API key.
 
-HTML is a universal tool for building dynamic PDF forms with ease, using custom tags like `<text-field>`, `<signature-field>` and nine other field types. These tags, coupled with the style attribute, enable developers to precisely define the width and height of form fields. For instance, utilizing HTML tags within your HTML structure grants you granular control over each element's positioning and dimensions. This level of customization ensures that the final form aligns perfectly with your design requirements.
+HTML is a universal tool for building dynamic PDF forms with ease, using custom tags like `<text-field>`, `<signature-field>` and other field tags shown in the examples. These tags, coupled with the style attribute, enable developers to precisely define the width and height of form fields. For instance, utilizing HTML tags within your HTML structure grants you granular control over each element's positioning and dimensions. This level of customization ensures that the final form aligns perfectly with your design requirements.
 
 HTML field tags can contain the following attributes:
 
@@ -50,7 +50,7 @@ Option value for `multi-select` and `radio` field types. Fields with the same `n
 
 #### options
 
-Comma separated list of options for `select` field type.
+Comma separated list of options for `select`, `radio` and `multi-select` field types.
 
 #### pattern
 
@@ -58,10 +58,10 @@ HTML field validation pattern string based on [https://developer.mozilla.org/en-
 
 #### format
 
-The data format for date and signature fields. Possible values depend on the field type:
+The data format for date, signature and number fields. Possible values depend on the field type:
 
-- `date` field can be, for example: `DD/MM/YYYY` (default `MM/DD/YYYY`)
-- `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `upload` (default `drawn_or_typed`)
+- `date` field can be, for example: `DD/MM/YYYY` (default `MM/DD/YYYY` for US English accounts, `DD/MM/YYYY` for others)
+- `signature` field can accept only `drawn`, `typed`, `drawn_or_typed`, `drawn_or_upload`, `upload` (all options are available by default)
 - `number` field can accept `usd`, `eur`, `gbp` currency formats
 
 #### min
@@ -120,6 +120,12 @@ Set `aes` or `qes` identity `verification-field` field method.
 ```
 <text-field>
 </text-field>
+```
+
+
+```
+<number-field name="Amount">
+</number-field>
 ```
 
 
@@ -326,7 +332,7 @@ Use special html tags to add page number and total pages in the header or footer
 
 Use `POST https://api.docuseal.com/submissions/html` API to create a one-off submission request document from the given HTML.
 
-API request body should contain JSON payload with `"html": '...'` string value.
+API request body should contain JSON payload with a `documents` array, where each document has an `"html": '...'` string value, and a `submitters` array.
 
 #### JS
 
@@ -348,6 +354,7 @@ const submission = await docuseal.createSubmissionFromHtml({
       html_header: html_header,
       html_footer: html_footer,
       size: 'A4'
+    }
   ],
   submitters: [
     {
@@ -378,6 +385,7 @@ const submission = await docuseal.createSubmissionFromHtml({
       html_header: html_header,
       html_footer: html_footer,
       size: 'A4'
+    }
   ],
   submitters: [
     {
@@ -455,7 +463,7 @@ submission = Docuseal.create_submission_from_html({
 #### PHP
 
 ```
-$docuseal = new DocusealApi('API_KEY', 'https://api.docuseal.com');
+$docuseal = new \Docuseal\Api('API_KEY', 'https://api.docuseal.com');
 
 $html = '<!DOCTYPE html>...';
 $html_header = '<!DOCTYPE html>...';
@@ -584,6 +592,6 @@ curl --request POST \
 
 ### Learn more
 
-- [REST API Reference](https://www.docuseal.com/docs/api#create-a-template-from-html)
+- [REST API Reference](https://www.docuseal.com/docs/api#create-a-submission-from-html)
 - [Style document page with CSS](https://www.docuseal.com/blog/css-print-page-style)
 - [Creating fillable PDF document forms with HTML](https://www.docuseal.com/blog/creating-fillable-pdf-document-forms-with-html)

@@ -17,7 +17,7 @@ The API endpoint allows you to add, remove or replace documents in the template 
 | Property | Type | Required | Description |
 |---|---|---|---|
 | `documents` | `array[]` | no | The list of documents to add or replace in the template. |
-| `documents[].name` | `string` | no | Document name. Random uuid will be assigned when not specified. Example: `Test Template` |
+| `documents[].name` | `string` | no | Document name. File name from the URL or template name is used when not specified. Example: `Test Template` |
 | `documents[].file` | `string` | no | Base64-encoded content of the PDF or DOCX file or downloadable file URL. Leave it empty if you create a new document using HTML param. |
 | `documents[].html` | `string` | no | HTML template with field tags. Leave it empty if you add a document via PDF or DOCX base64 encoded file param or URL. |
 | `documents[].position` | `integer` | no | Position of the document. By default will be added as the last document in the template. Example: `0` |
@@ -186,6 +186,8 @@ var template = client.updateTemplateDocuments(1000001, UpdateTemplateDocumentsPa
   "id": 3,
   "slug": "ZQpF222rFBv71q",
   "name": "Demo Template",
+  "preferences": {},
+  "variables_schema": {},
   "schema": [
     {
       "name": "Demo Template",
@@ -235,7 +237,9 @@ var template = client.updateTemplateDocuments(1000001, UpdateTemplateDocumentsPa
     {
       "id": 3,
       "uuid": "09a8bc73-a7a9-4fd9-8173-95752bdf0af5",
-      "url": "https://docuseal.com/file/hash/Test%20Template.pdf"
+      "url": "https://docuseal.com/file/hash/Demo%20Template.pdf",
+      "preview_image_url": "https://docuseal.com/file/hash/0.jpg",
+      "filename": "Demo Template.pdf"
     }
   ]
 }

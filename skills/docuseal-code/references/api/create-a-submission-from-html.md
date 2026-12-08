@@ -20,7 +20,7 @@ This API endpoint allows you to create a one-off submission request document usi
 | `expire_at` | `string` | no | Specify the expiration date and time after which the submission becomes unavailable for signature. Example: `2024-09-01 12:00:00 UTC` |
 | `template_ids` | `array[]` | no | An optional array of template IDs to use in the submission along with the provided documents. This can be used to create multi-document submissions when some of the required documents exist within templates. |
 | `documents` | `array[]` | yes | The list of documents built from HTML. Can be used to create a submission with multiple documents. |
-| `documents[].name` | `string` | no | Document name. Random uuid will be assigned when not specified. Example: `Test Document` |
+| `documents[].name` | `string` | no | Document name. Submission or template name is used when not specified. Example: `Test Document` |
 | `documents[].html` | `string` | yes | HTML document content with field tags. Example: `<p>Lorem Ipsum is simply dummy text of the <text-field name="Industry" role="First Party" required="false" style="width: 80px; height: 16px; display: inline-block; margin-bottom: -4px"> </text-field> and typesetting industry</p> ` |
 | `documents[].html_header` | `string` | no | HTML document content of the header to be displayed on every page. |
 | `documents[].html_footer` | `string` | no | HTML document content of the footer to be displayed on every page. |
@@ -34,7 +34,7 @@ This API endpoint allows you to create a one-off submission request document usi
 | `submitters[].values` | `object` | no | An object with pre-filled values for the submission. Use field names for keys of the object. For more configurations see `fields` param. |
 | `submitters[].external_id` | `string` | no | Your application-specific unique string key to identify this submitter within your app. |
 | `submitters[].completed` | `boolean` | no | Pass `true` to mark submitter as completed and auto-signed via API. |
-| `submitters[].metadata` | `object` | no | Metadata object with additional submitter information. Example: `{ "customField": "value" }` |
+| `submitters[].metadata` | `object` | no | Metadata object with additional submitter information. Example: `{"customField":"value"}` |
 | `submitters[].send_email` | `boolean` | no | Set `false` to disable signature request emails sending only for this submitter. Default: `true` |
 | `submitters[].send_sms` | `boolean` | no | Set `true` to send signature request via phone number and SMS. Default: `false` |
 | `submitters[].reply_to` | `string` | no | Specify Reply-To address to use in the notification emails for this submitter. |
@@ -373,6 +373,7 @@ and typesetting industry</p>
   "submitters": [
     {
       "id": 1,
+      "submission_id": 5,
       "uuid": "884d545b-3396-49f1-8c07-05b8b2a78755",
       "email": "john.doe@example.com",
       "slug": "pAMimKcyrLjqVt",
@@ -420,7 +421,7 @@ and typesetting industry</p>
       "type": "text",
       "required": true,
       "uuid": "d0bf3c0c-1928-40c8-80f9-d9f3c6ad4eff",
-      "submitter_uuid": "0b0bff58-bc9a-475d-b4a9-2f3e5323faf7",
+      "submitter_uuid": "884d545b-3396-49f1-8c07-05b8b2a78755",
       "areas": [
         {
           "page": 1,

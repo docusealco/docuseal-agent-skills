@@ -40,7 +40,7 @@ This component allows you to embed a document signing form anywhere on your webs
 | `data-minimize` | `boolean` | no | — | Set to `true` to always minimize form fields. Requires to click on the field to expand the form. |
 | `data-order-as-on-page` | `boolean` | no | — | Order form fields based on their position on the pages. |
 | `data-logo` | `string` | no | — | Public logo image URL to use in the signing form. |
-| `data-language` | `string` | no | — | UI language: en, es, it, de, fr, nl, pl, uk, cs, pt, he, ar, kr, ja languages are available. By default the form is displayed in the user browser language automatically. |
+| `data-language` | `string` | no | — | UI language: en, es, it, de, fr, nl, pl, uk, cs, pt, he, ar, ko, ja languages are available. By default the form is displayed in the user browser language automatically. |
 | `data-i18n` | `string` | no | `{}` | JSON encoded string that contains i18n keys to replace the default UI text with custom values. See [submission\_form/i18n.js](https://github.com/docusealco/docuseal/blob/master/app/javascript/submission_form/i18n.js) for available i18n keys. |
 | `data-go-to-last` | `boolean` | no | `true` | Navigate to the last unfinished step. |
 | `data-skip-fields` | `boolean` | no | — | Allow skipping form fields. |

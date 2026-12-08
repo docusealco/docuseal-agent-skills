@@ -1,6 +1,6 @@
 # Template Webhook
 
-Get template creation and update notifications using these events:
+Get template creation, update, and archiving notifications using these events:
 
 - **'template.created'** is triggered when the template is created.
 - **'template.updated'** is triggered when the template is updated.
@@ -88,6 +88,7 @@ Get template creation and update notifications using these events:
     "folder_id": 1,
     "external_id": null,
     "preferences": {},
+    "variables_schema": {},
     "shared_link": false,
     "folder_name": "Default",
     "author": {

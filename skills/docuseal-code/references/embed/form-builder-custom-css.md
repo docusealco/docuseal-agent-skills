@@ -273,11 +273,6 @@ Full working dark theme. Covers every overridable selector in `<docuseal-builder
   color: #ffffff;
 }
 
-.draw-field-container-mobile {
-  background-color: #364153;
-  color: #ffffff;
-}
-
 .roles-dropdown-mobile label {
   background-color: #364153;
   border-color: #101828;
@@ -299,27 +294,6 @@ Full working dark theme. Covers every overridable selector in `<docuseal-builder
 .roles-dropdown-mobile li a.active,
 .roles-dropdown-mobile li a:hover {
   background-color: #1E2839;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobile label {
-  background-color: #364153;
-  border: none;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobile ul {
-  border-radius: 0.25rem;
-  background-color: #364153 !important;
-  border: 1px solid #101828;
-  color: #ffffff;
-}
-
-.fields-dropdown-mobil li a.active,
-.fields-dropdown-mobile li a:hover {
-  border-radius: 0.25rem;
-  background-color: #1E2839 !important;
-  border: none;
   color: #ffffff;
 }
 
